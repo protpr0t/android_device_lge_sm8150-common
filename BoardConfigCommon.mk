@@ -202,3 +202,7 @@ QC_WIFI_HIDL_FEATURE_DUAL_AP := true
 
 # Inherit the proprietary files
 include vendor/lge/sm8150-common/BoardConfigVendor.mk
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/private
+TARGET_KERNEL_ADDITIONAL_FLAGS += CROSS_COMPILE=aarch64-linux-gnu-
+TARGET_KERNEL_ADDITIONAL_FLAGS += KCFLAGS=-Wno-implicit-enum-enum-cast
+include device/lineage/sepolicy/libion/sepolicy.mk

@@ -135,12 +135,6 @@ PRODUCT_PACKAGES += \
 
 # Configstore
 PRODUCT_PACKAGES += \
-    disable_configstore
-
-# Context Hub
-PRODUCT_PACKAGES += \
-    android.hardware.contexthub@1.0-impl.generic \
-    android.hardware.contexthub@1.0-service
 
 # DAC
 ifeq ($(findstring betalm,$(TARGET_PRODUCT)),)
@@ -192,8 +186,8 @@ PRODUCT_COPY_FILES += \
 
 # Health
 PRODUCT_PACKAGES += \
-    android.hardware.health@2.1-service \
-    android.hardware.health@2.1-impl
+    android.hardware.health-service.example \
+    android.hardware.health-service.example_recovery
 
 # HotwordEnrollement app permissions
 PRODUCT_COPY_FILES += \
@@ -320,6 +314,7 @@ PRODUCT_COPY_FILES += \
 # Power
 PRODUCT_PACKAGES += \
     android.hardware.power-service.lineage-libperfmgr \
+    libperfmgr.vendor \
     libqti-perfd-client
 
 PRODUCT_COPY_FILES += \
@@ -328,6 +323,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_SOONG_NAMESPACES += \
     hardware/google/interfaces \
     hardware/google/pixel \
+    hardware/google/pixel/power-libperfmgr \
     hardware/lineage/interfaces/power-libperfmgr \
     hardware/qcom-caf/common/libqti-perfd-client
 
@@ -345,7 +341,7 @@ $(call soong_config_set,lineage_recovery,bootloader_message_offset,128)
 
 # RIL
 PRODUCT_PACKAGES += \
-    android.hardware.radio@1.4-service.lge
+    android.hardware.radio-service.lge
 
 # Rootdir
 PRODUCT_PACKAGES += \
@@ -481,3 +477,4 @@ PRODUCT_PACKAGES += \
 
 # Inherit the proprietary files
 $(call inherit-product, vendor/lge/sm8150-common/sm8150-common-vendor.mk)
+$(call soong_config_set_bool,libion,legacy_impl,true)
