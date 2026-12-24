@@ -164,6 +164,7 @@ TARGET_PROVIDES_QTI_TELEPHONY_JAR := true
 # SEPolicy
 include device/qcom/sepolicy_vndr/SEPolicy.mk
 include hardware/lge/sepolicy/SEPolicy.mk
+include device/lineage/sepolicy/common/sepolicy.mk
 include device/lineage/sepolicy/libperfmgr/sepolicy.mk
 
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
@@ -206,3 +207,7 @@ SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/private
 TARGET_KERNEL_ADDITIONAL_FLAGS += CROSS_COMPILE=aarch64-linux-gnu-
 TARGET_KERNEL_ADDITIONAL_FLAGS += KCFLAGS=-Wno-implicit-enum-enum-cast
 include device/lineage/sepolicy/libion/sepolicy.mk
+
+# Lineage Soong & kernel vars for PixelOS
+-include vendor/lineage/config/BoardConfigKernel.mk
+-include vendor/lineage/config/BoardConfigSoong.mk
