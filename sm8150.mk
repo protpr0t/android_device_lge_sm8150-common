@@ -478,3 +478,16 @@ PRODUCT_PACKAGES += \
 # Inherit the proprietary files
 $(call inherit-product, vendor/lge/sm8150-common/sm8150-common-vendor.mk)
 $(call soong_config_set_bool,libion,legacy_impl,true)
+
+PRODUCT_SOONG_NAMESPACES += \
+    hardware/qcom-caf/wlan
+
+PRODUCT_SOONG_NAMESPACES += \
+    hardware/qcom-caf/wlan/qcwcn
+
+PRODUCT_SOONG_NAMESPACES += \
+    hardware/qcom-caf/sm8150
+
+PRODUCT_SOONG_NAMESPACES += \
+    hardware/qcom-caf/bootctrl \
+    vendor/qcom/opensource/data-ipa-cfg-mgr-legacy-um
