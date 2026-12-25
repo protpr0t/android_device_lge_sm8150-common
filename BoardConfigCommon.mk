@@ -211,3 +211,14 @@ include device/lineage/sepolicy/libion/sepolicy.mk
 # Lineage Soong & kernel vars for PixelOS
 -include vendor/lineage/config/BoardConfigKernel.mk
 -include vendor/lineage/config/BoardConfigSoong.mk
+
+# Explicit sm8150 HAL paths
+USE_DEVICE_SPECIFIC_AUDIO := true
+DEVICE_SPECIFIC_AUDIO_PATH := hardware/qcom-caf/sm8150/audio
+USE_DEVICE_SPECIFIC_DISPLAY := true
+DEVICE_SPECIFIC_DISPLAY_PATH := hardware/qcom-caf/sm8150/display
+USE_DEVICE_SPECIFIC_MEDIA := true
+DEVICE_SPECIFIC_MEDIA_PATH := hardware/qcom-caf/sm8150/media
+
+# Legacy rmnetctl API, needed by the adpl blob
+$(call soong_config_set,rmnetctl,old_rmnet_data,true)
