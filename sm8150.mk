@@ -491,3 +491,12 @@ PRODUCT_SOONG_NAMESPACES += \
 PRODUCT_SOONG_NAMESPACES += \
     hardware/qcom-caf/bootctrl \
     vendor/qcom/opensource/data-ipa-cfg-mgr-legacy-um
+
+# Missing vendor display & RIL libraries
+PRODUCT_SOONG_NAMESPACES += \
+    vendor/qcom/opensource/dataservices \
+    vendor/qcom/opensource/display
+
+PRODUCT_PACKAGES += \
+    libqdMetaData \
+    librmnetctl
