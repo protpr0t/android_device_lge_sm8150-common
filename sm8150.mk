@@ -165,10 +165,6 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.display.allocator@4.0.vendor \
     vendor.qti.hardware.memtrack-service
 
-PRODUCT_PACKAGES += \
-    libqdMetaData.vendor \
-    libdisplayconfig.qti.vendor
-
 # DRM
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
